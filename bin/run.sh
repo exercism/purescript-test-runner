@@ -85,7 +85,7 @@ popd > /dev/null || exit
 # Write the results.json file based on the exit code of the command that was
 # just executed that tested the implementation file.
 if [ $exit_code -eq 0 ]; then
-    jq -n '{version: 1, status: "pass"}' > "${results_file}"
+    jq -n '{features: {tests: []}, status: "pass"}' > "${results_file}"
 else
     sanitized_spago_output=$(printf '%s\n' "${spago_output}" | awk '
         BEGIN { blanks = 2 }
@@ -112,7 +112,7 @@ else
         blanks < 2 { blanks++; print }
     ')
 
-    jq --null-input --arg output "${sanitized_spago_output}" '{version: 1, status: "fail", message: $output}' > "${results_file}"
+    jq --null-input --arg output "${sanitized_spago_output}" '{features: {tests: []}, status: "fail", message: $output}' > "${results_file}"
 fi
 
 echo "Done"
