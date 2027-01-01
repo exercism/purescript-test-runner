@@ -27,11 +27,15 @@ for config in "${base_dir}"/tests/*/spago.yaml; do
 
     "${base_dir}"/bin/run.sh "${slug}" "${exercise_dir}" "${exercise_dir}"
 
-    echo "${slug}: comparing results.json to expected_results.json"
+    if [[ "${1:-}" = update ]]; then
+        cp "${actual_results_file}" "${expected_results_file}"
+    else
+        echo "${slug}: comparing expected_results.json to results.json"
 
-    if ! diff -u "${actual_results_file}" "${expected_results_file}"; then
-        exit_code=1
+        if ! diff -u "${expected_results_file}" "${actual_results_file}"; then
+            exit_code=1
+        fi
     fi
 done
 
-exit ${exit_code}
+exit "${exit_code}"
