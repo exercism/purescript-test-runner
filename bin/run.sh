@@ -20,7 +20,7 @@ set -o pipefail
 set -u
 
 # If required arguments are missing, print the usage and exit
-if [ $# != 3 ]; then
+if (( $# != 3 )); then
     echo "usage: ./bin/run.sh exercise-slug /absolute/path/to/two-fer/solution/folder/ /absolute/path/to/output/directory/"
     exit 1
 fi
@@ -38,7 +38,7 @@ results_file="${output_dir}/results.json"
 # - We avoid copying files between the docker host and client giving a nice speedup.
 build_dir=/tmp/build
 
-if [ ! -d "${input_dir}" ]; then
+if [[ ! -d "${input_dir}" ]]; then
     echo "No such directory: ${input_dir}"
     exit 1
 fi
@@ -47,11 +47,11 @@ fi
 mkdir -p "${output_dir}"
 
 # Prepare build directory
-if [ -d "${build_dir}" ]; then
-    rm -rf ${build_dir}
+if [[ -d "${build_dir}" ]]; then
+    rm -rf "${build_dir}"
 fi
 
-mkdir -p ${build_dir}
+mkdir -p "${build_dir}"
 pushd "${build_dir}" > /dev/null || exit
 
 # Put the spago project in place: copy and rewrite the package name to match
@@ -84,7 +84,7 @@ popd > /dev/null || exit
 
 # Write the results.json file based on the exit code of the command that was
 # just executed that tested the implementation file.
-if [ $exit_code -eq 0 ]; then
+if (( exit_code == 0 )); then
     jq -n '{features: {tests: []}, status: "pass"}' > "${results_file}"
 else
     sanitized_spago_output=$(printf '%s\n' "${spago_output}" | awk '
