@@ -28,4 +28,4 @@ docker run \
     --mount type=tmpfs,destination=/tmp \
     --workdir /opt/test-runner \
     --entrypoint /opt/test-runner/bin/run-tests.sh \
-    exercism/test-runner
+    exercism/test-runner "$@"
