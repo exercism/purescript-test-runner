@@ -104,7 +104,7 @@ else
         /^[[:space:]]+Src[[:space:]]+Lib[[:space:]]+All/ || \
         /^Warnings[[:space:]]+[0-9]/ || \
         /^Errors[[:space:]]+[0-9]/ || \
-        /^[[:space:]]+at .*(\.js|\.mjs|node:internal).*:[0-9]/ { next }
+        /^[[:space:]]+at .*(\.js|\.mjs|node:internal|node:diagnostics_channel).*:[0-9]/ { next }
         /^\[WARNING / { warn = 1; next }
         warn && /^$/ { warn = 0; next }
         warn { next }
